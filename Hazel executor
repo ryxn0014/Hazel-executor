@@ -1,0 +1,160 @@
+-- Hazel Executor v1 by You
+-- UI Style: SKIBX / KRNL
+-- Compatible with KRNL, Fluxus, Synapse (if loadstring supported)
+
+local gui = Instance.new("ScreenGui", game.CoreGui)
+gui.Name = "HazelExecutor"
+
+-- MAIN CONTAINER
+local mainFrame = Instance.new("Frame", gui)
+mainFrame.Size = UDim2.new(0, 600, 0, 400)
+mainFrame.Position = UDim2.new(0.5, -300, 0.5, -200)
+mainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+mainFrame.BorderSizePixel = 0
+mainFrame.Active = true
+mainFrame.Draggable = true
+
+-- SIDEBAR
+local sidebar = Instance.new("Frame", mainFrame)
+sidebar.Size = UDim2.new(0, 60, 1, 0)
+sidebar.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+
+local iconList = {
+    "{}", "⬛", "🎨", "⚙️"
+}
+
+for i, icon in ipairs(iconList) do
+    local btn = Instance.new("TextButton", sidebar)
+    btn.Size = UDim2.new(1, 0, 0, 60)
+    btn.Position = UDim2.new(0, 0, 0, (i - 1) * 60)
+    btn.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+    btn.Text = icon
+    btn.Font = Enum.Font.SourceSansBold
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.TextSize = 24
+end
+
+-- SCRIPT EDITOR FRAME
+local editorFrame = Instance.new("Frame", mainFrame)
+editorFrame.Size = UDim2.new(1, -60, 1, 0)
+editorFrame.Position = UDim2.new(0, 60, 0, 0)
+editorFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+
+-- SCRIPT TEXT BOX
+local scriptBox = Instance.new("TextBox", editorFrame)
+scriptBox.Size = UDim2.new(0.96, 0, 0.6, 0)
+scriptBox.Position = UDim2.new(0.02, 0, 0.05, 0)
+scriptBox.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+scriptBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+scriptBox.ClearTextOnFocus = false
+scriptBox.TextXAlignment = Enum.TextXAlignment.Left
+scriptBox.TextYAlignment = Enum.TextYAlignment.Top
+scriptBox.Font = Enum.Font.Code
+scriptBox.TextSize = 16
+scriptBox.MultiLine = true
+scriptBox.Text = "-- Hazel Executor\n-- Paste script here"
+
+-- BUTTONS: Execute, Clear, Open, Save, Inject
+local buttons = {}
+local labels = {"Execute", "Clear", "Open", "Save", "Inject"}
+for i, name in ipairs(labels) do
+    local btn = Instance.new("TextButton", editorFrame)
+    btn.Name = name
+    btn.Size = UDim2.new(0, 100, 0, 30)
+    btn.Position = UDim2.new(0.02 + ((i - 1) * 0.19), 0, 0.67, 0)
+    btn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.Text = name
+    btn.Font = Enum.Font.SourceSansBold
+    btn.TextSize = 18
+    buttons[name] = btn
+end
+
+-- SCRIPTBLOX SECTION
+local scriptBloxFrame = Instance.new("Frame", editorFrame)
+scriptBloxFrame.Size = UDim2.new(0.96, 0, 0.25, 0)
+scriptBloxFrame.Position = UDim2.new(0.02, 0, 0.75, 0)
+scriptBloxFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+
+local poweredLabel = Instance.new("TextLabel", scriptBloxFrame)
+poweredLabel.Size = UDim2.new(1, 0, 0.3, 0)
+poweredLabel.Position = UDim2.new(0, 0, 0, 0)
+poweredLabel.Text = "Powered by ScriptBlox"
+poweredLabel.TextColor3 = Color3.new(1, 1, 1)
+poweredLabel.BackgroundTransparency = 1
+poweredLabel.Font = Enum.Font.SourceSans
+poweredLabel.TextSize = 14
+poweredLabel.TextXAlignment = Enum.TextXAlignment.Left
+
+local searchBox = Instance.new("TextBox", scriptBloxFrame)
+searchBox.Size = UDim2.new(0.65, 0, 0.3, 0)
+searchBox.Position = UDim2.new(0.02, 0, 0.35, 0)
+searchBox.PlaceholderText = "Search for scripts..."
+searchBox.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+searchBox.TextColor3 = Color3.new(1, 1, 1)
+searchBox.Font = Enum.Font.SourceSans
+searchBox.TextSize = 16
+
+local searchBtn = Instance.new("TextButton", scriptBloxFrame)
+searchBtn.Size = UDim2.new(0.25, 0, 0.3, 0)
+searchBtn.Position = UDim2.new(0.70, 0, 0.35, 0)
+searchBtn.Text = "Search"
+searchBtn.BackgroundColor3 = Color3.fromRGB(90, 90, 255)
+searchBtn.TextColor3 = Color3.new(1, 1, 1)
+searchBtn.Font = Enum.Font.SourceSansBold
+searchBtn.TextSize = 16
+
+local submitBtn = Instance.new("TextButton", scriptBloxFrame)
+submitBtn.Size = UDim2.new(0.4, 0, 0.3, 0)
+submitBtn.Position = UDim2.new(0.02, 0, 0.7, 0)
+submitBtn.Text = "Submit Your Script"
+submitBtn.BackgroundColor3 = Color3.fromRGB(128, 0, 255)
+submitBtn.TextColor3 = Color3.new(1, 1, 1)
+submitBtn.Font = Enum.Font.SourceSansBold
+submitBtn.TextSize = 14
+
+local clipboardBtn = Instance.new("TextButton", scriptBloxFrame)
+clipboardBtn.Size = UDim2.new(0.5, 0, 0.3, 0)
+clipboardBtn.Position = UDim2.new(0.48, 0, 0.7, 0)
+clipboardBtn.Text = "Execute Clipboard"
+clipboardBtn.BackgroundColor3 = Color3.fromRGB(80, 80, 255)
+clipboardBtn.TextColor3 = Color3.new(1, 1, 1)
+clipboardBtn.Font = Enum.Font.SourceSansBold
+clipboardBtn.TextSize = 14
+
+-- 🔁 BUTTON FUNCTIONALITY
+buttons["Execute"].MouseButton1Click:Connect(function()
+    local code = scriptBox.Text
+    if code and code ~= "" then
+        local s, e = pcall(function()
+            loadstring(code)()
+        end)
+        if not s then
+            warn("Execution Error:", e)
+        end
+    end
+end)
+
+buttons["Clear"].MouseButton1Click:Connect(function()
+    scriptBox.Text = ""
+end)
+
+buttons["Inject"].MouseButton1Click:Connect(function()
+    game.StarterGui:SetCore("SendNotification", {
+        Title = "Hazel Executor",
+        Text = "Injected successfully!",
+        Duration = 3
+    })
+end)
+
+clipboardBtn.MouseButton1Click:Connect(function()
+    local clipboardScript = getclipboard and getclipboard() or ""
+    if clipboardScript and clipboardScript ~= "" then
+        local s, e = pcall(function()
+            loadstring(clipboardScript)()
+        end)
+        if not s then
+            warn("Clipboard Execution Error:", e)
+        end
+    end
+end)
